@@ -19,7 +19,32 @@ const App = () => {
 
   // ==================================================================
 
-  const [val, setVal] = useState({ name: "Ravi", isBanned: false });
+  // const [val, setVal] = useState({ name: "Ravi", isBanned: false });
+
+  // 06 - Mastering useState() ======================================
+
+  // const [val, setVal] = useState({ name: "Ravi", isBanned: false });
+
+  // ==================================================================
+
+  // const [val, setVal] = useState([1, 2, 3, 4, 5, 6]);
+
+  // ==================================================================
+
+  const [val, setVal] = useState([
+    {
+      name: "Ravi",
+      age: 21,
+    },
+    {
+      name: "Om",
+      age: 21,
+    },
+    {
+      name: "Sumit",
+      age: 27,
+    },
+  ]);
 
   return (
     // <div className="p-4 flex gap-10">
@@ -58,14 +83,110 @@ const App = () => {
 
     // ==================================================================
 
-    <div className="p-4">
-      <h1>name: {val.name}</h1>
-      <h2>Banned: {val.isBanned.toString()}</h2>
+    // <div className="p-4">
+    //   <h1>name: {val.name}</h1>
+    //   <h2>Banned: {val.isBanned.toString()}</h2>
+    //   <button
+    //     onClick={() => setVal({ ...val, isBanned: !val.isBanned })}
+    //     className="px-3 py-1 bg-blue-500 rounded-full text-white"
+    //   >
+    //     Change
+    //   </button>
+    // </div>
+
+    // 06 - Mastering useState() ======================================
+
+    // <div className="p-4">
+    //   <h1>name: {val.name}</h1>
+    //   <h2>Banned: {val.isBanned.toString()}</h2>
+    //   <button
+    //     onClick={() => setVal({ ...val, isBanned: !val.isBanned })}
+    //     className={`px-3 py-1 ${val.isBanned ? "bg-blue-500" : "bg-red-500"} rounded-full text-white`}
+    //   >
+    //     Change
+    //   </button>
+    // </div>
+
+    // ==================================================================
+
+    // <div>
+    //   <button
+    //     onClick={() => {
+    //       setVal({ ...val, gender: "male" });
+    //       console.log(val);
+    //     }}
+    //   >
+    //     Click
+    //   </button>
+    // </div>
+
+    // ==================================================================
+
+    // <div className="p-5 ">
+    //   {val.map((item) => (
+    //     <h1>{item}</h1>
+    //   ))}
+    //   <button
+    //     onClick={() =>
+    //       setVal(() => {
+    //         return val.filter((item, index) => index != val.length - 1);
+    //       })
+    //     }
+    //     className="px-2 py-1 text-xs text-white rounded-full bg-blue-500"
+    //   >
+    //     Click
+    //   </button>
+    // </div>
+
+    // ==================================================================
+
+    // <div className="p-5">
+    //   {val.map((item) => {
+    //     return <h1>{item}</h1>;
+    //   })}
+    //   <button
+    //     // onClick={() => setVal(() => val.filter((item, index) => index != 2))}
+    //     onClick={() => setVal(() => val.filter((item) => item % 2 !== 0))}
+    //     className="px-2 py-1 text-xs text-white rounded-full bg-blue-500"
+    //   >
+    //     Click
+    //   </button>
+    // </div>
+
+    // ==================================================================
+
+    // <div className="p-5">
+    //   {val.map((item) => (
+    //     <h1>{item}</h1>
+    //   ))}
+    //   <button
+    //     onClick={() => setVal([...val, 7])}
+    //     className="px-2 py-1 text-xs text-white rounded-full bg-blue-500"
+    //   >
+    //     Click
+    //   </button>
+    // </div>
+
+    // ==================================================================
+
+    <div className="p-5">
+      {val.map((item) => (
+        <div>
+          <h1>{item.name}</h1>
+          <h2>{item.age}</h2>
+        </div>
+      ))}
       <button
-        onClick={() => setVal({ ...val, isBanned: !val.isBanned })}
-        className="px-3 py-1 bg-blue-500 rounded-full text-white"
+        onClick={() =>
+          setVal(() =>
+            val.map((item) =>
+              item.name === "Sumit" ? { name: "Sumit", age: 28 } : item,
+            ),
+          )
+        }
+        className="px-2 py-1 text-xs text-white rounded-full bg-blue-500"
       >
-        Change
+        Click
       </button>
     </div>
   );
